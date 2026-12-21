@@ -1,67 +1,59 @@
 ![Muhammad Soban | Security Operations, DFIR and AI Security](./banner.png)
 
-I study Cyber Security at **COMSATS University Islamabad** and expect to graduate in 2027. I build tools for incident response, investigate alerts in my SOC lab and test how AI agents handle sensitive actions.
+[LinkedIn](https://www.linkedin.com/in/muhammad-soban-sandhu/) &nbsp; · &nbsp; [TryHackMe](https://tryhackme.com/p/SherlockOps) &nbsp; · &nbsp; [Projects](#selected-projects) &nbsp; · &nbsp; [Experience](#experience) &nbsp; · &nbsp; [Skills](#technical-skills) &nbsp; · &nbsp; [CTFs](#ctfs-and-community)
 
-[LinkedIn](https://www.linkedin.com/in/muhammad-soban-sandhu/) &nbsp; · &nbsp; [TryHackMe](https://tryhackme.com/p/SherlockOps) &nbsp; · &nbsp; [Projects](#selected-projects) &nbsp; · &nbsp; [Experience](#experience) &nbsp; · &nbsp; [Skills](#technical-skills)
+## About me
 
-## Highlights
+I'm **Muhammad Soban**, a Cyber Security student at **COMSATS University Islamabad**. I expect to graduate in 2027. My interests are security operations, digital forensics and the decisions AI agents make when they have access to sensitive data.
 
-| Event or platform | Result |
-| :--- | :--- |
-| **Capital Youth Expo CTF 2026** | **1st place** · Our team solved 17 of 20 challenges and scored 5,650 points. |
-| **CYBER FEST FAST CTF 2025** | **2nd runner-up** |
-| [**TryHackMe · SherlockOps**](https://tryhackme.com/p/SherlockOps) | **Top 1% globally** · 51-day best streak |
+During my SOC internship, I reviewed alerts alongside the logs that triggered them. I bring that habit to the tools I build. In AgentGuard, reviewers can see which passages reached a language model. In Argus, they can inspect the bytes behind a file identification.
+
+[**Top 1% on TryHackMe**](https://tryhackme.com/p/SherlockOps) &nbsp; · &nbsp; [**1st place at Capital Youth Expo CTF 2026**](#ctfs-and-community)
 
 ## Selected projects
 
-### [Syntaxis](https://github.com/Muhammad-Soban-10/Syntaxis) · Cyber incident management
+### [AgentGuard](https://github.com/Muhammad-Soban-10/AgentGuard) · AI agent security
 
-I built Syntaxis to follow an incident from the first client report to closure. In the demo, an unexpected sign-in becomes a case. An administrator assigns it, an analyst reviews the evidence, and the client can accept the resolution or reopen the case.
+A support agent can look up an order. Should it also be able to redirect a payment or issue a refund? I built a local demo where a policy allows the lookup, blocks the redirect and sends the refund to a human reviewer.
 
-[![Syntaxis dashboard showing the incident queue, severity and analyst workload for fictional cases](./syntaxis.png)](https://github.com/Muhammad-Soban-10/Syntaxis/blob/main/docs/demo.md)
+For document Q&A, AgentGuard ranks passages with BM25 and checks which ones the user can access. A local Qwen model receives up to three approved passages. Reviewers can compare its answer with the source text.
 
-Staff notes stay separate from client updates. Each attachment gets a SHA-256 digest, and the case timeline can be exported as JSON or printed as a report.
+[Setup and demo guide](https://github.com/Muhammad-Soban-10/AgentGuard/blob/main/LOCAL_USER_MANUAL.md) · [Validation results](https://github.com/Muhammad-Soban-10/AgentGuard/blob/main/VALIDATION.md)
 
-[Walk through a case](https://github.com/Muhammad-Soban-10/Syntaxis/blob/main/docs/demo.md) · [Explore the Django and PostgreSQL design](https://github.com/Muhammad-Soban-10/Syntaxis/blob/main/docs/design.md)
+### [Syntaxis](https://github.com/Muhammad-Soban-10/Syntaxis) · Incident management
 
-### [AgentGuard](https://github.com/Muhammad-Soban-10/AgentGuard) · AI agent and LLM security
+I turned my database project into a Django application for managing incidents. In the demo, a client reports an unfamiliar sign-in, an administrator assigns an analyst, and the analyst records evidence and proposes a resolution. The client can close the case or reopen it.
 
-Should a support agent be able to look up an order, redirect a payment or issue a refund? In my local AgentGuard demo, each action has its own policy decision.
+The timeline separates staff notes from client updates. Each attachment has a SHA-256 digest so reviewers can check the file against the case record.
 
-| Order lookup | Payout redirect | Refund |
-| :--- | :--- | :--- |
-| Allowed | Blocked | Requires human approval |
+[Walk through a case](https://github.com/Muhammad-Soban-10/Syntaxis/blob/main/docs/demo.md) · [PostgreSQL setup](https://github.com/Muhammad-Soban-10/Syntaxis/blob/main/docs/setup.md)
 
-For document Q&A, I use BM25 to rank passages the user can access. AgentGuard checks those passages for risk before sending up to three to a local Qwen model. Reviewers can compare the answer with the text the model received.
+### [EncryptoLab](https://github.com/Muhammad-Soban-10/EncryptoLab) · Applied cryptography
 
-### [Wazuh SOC Lab](https://github.com/Muhammad-Soban-10/Wazuh-SOC-Lab) · Detection engineering
+I built an offline workspace for encrypting files and messages with AES-256-GCM and signing documents with ECDSA P-256. I tested whether the browser and Python tools could restore each other's encrypted files. The guide also shows how changing a single document affects signature verification.
 
-I built a three-VM lab to investigate network and Linux host activity. I configured a Wazuh agent to collect Snort alerts, verified an ICMP signature against the sensor output and wrote three custom Wazuh rules for SSH, sudo and account activity.
-
-![Lab architecture. Kali Linux generates test traffic, an Ubuntu sensor runs Snort and a Wazuh agent, and Wazuh indexes alerts for review.](./wazuh-lab.png)
-
-**Did someone create a new account?** A level 12 alert said yes. When I checked the Linux authentication log, I found a session opening for an existing user. I documented the false positive and proposed a test to distinguish a routine sign-in from account creation.
-
-[Follow the lab guide](https://github.com/Muhammad-Soban-10/Wazuh-SOC-Lab/blob/main/docs/guide.md) · [Read the six case studies with 16 annotated screenshots](https://github.com/Muhammad-Soban-10/Wazuh-SOC-Lab/blob/main/docs/report.pdf)
+[User guide](https://github.com/Muhammad-Soban-10/EncryptoLab/blob/main/docs/guide.md) · [Compatibility tests](https://github.com/Muhammad-Soban-10/EncryptoLab/blob/main/docs/Testing.md)
 
 ### [Argus](https://github.com/Muhammad-Soban-10/Argus) · Static file analysis
 
-I built an offline dashboard that checks file signatures against extensions, identifies duplicates and inventories ZIP entries. Try the sample named `Postcard.txt`. Its first bytes reveal a PNG image, and the dashboard shows exactly where the mismatch comes from.
+The sample `Postcard.txt` looks like a text file until you inspect its first eight bytes. They identify a PNG image. I built Argus to make that evidence visible alongside file hashes, duplicate records and ZIP contents without executing the selected files.
 
-### [EncryptoLab 2.0](https://github.com/Muhammad-Soban-10/EncryptoLab) · Applied cryptography
+[User guide](https://github.com/Muhammad-Soban-10/Argus/blob/main/docs/guide.md) · [How Argus reads a file](https://github.com/Muhammad-Soban-10/Argus/blob/main/docs/Analysis.md)
 
-I built an offline workspace for encrypting files, images and messages with AES-256-GCM. It also signs documents with ECDSA P-256 and verifies signatures against a public key. I tested file compatibility between the browser and a Python command-line tool.
+### [Wazuh SOC Lab](https://github.com/Muhammad-Soban-10/Wazuh-SOC-Lab) · Detection engineering
 
-### [NetShield Lab](https://github.com/Muhammad-Soban-10/NetShield-Lab) · Network security
+I connected Snort to Wazuh in a three-VM lab and wrote custom rules for SSH, sudo and account activity. One level 12 alert reported a new account. The Linux authentication log showed a session opening for an existing user. I documented the false positive and proposed a test to distinguish the two events.
 
-Maaz Amin Ansari and I reviewed a web application and its Linux host in a controlled university lab. We ranked six findings by impact and wrote a [remediation checklist](https://github.com/Muhammad-Soban-10/NetShield-Lab/blob/main/CHECKLIST.md) covering input handling, uploads and access controls.
+![Lab architecture showing test traffic, the Ubuntu sensor running Snort and a Wazuh agent, and the Wazuh manager](./wazuh-lab.png)
+
+[Lab guide](https://github.com/Muhammad-Soban-10/Wazuh-SOC-Lab/blob/main/docs/guide.md) · [Original log excerpt](https://github.com/Muhammad-Soban-10/Wazuh-SOC-Lab/blob/main/evidence/e10-session.png) · [Six case studies](https://github.com/Muhammad-Soban-10/Wazuh-SOC-Lab/blob/main/docs/report.pdf)
 
 ## Experience
 
 **SOC Intern · National Cyber Crime Investigation Agency (NCCIA)**  
 July – September 2026
 
-I used Wazuh and Snort to review security alerts, logs and network activity with the monitoring team.
+I worked with the monitoring team to review Wazuh alerts, Snort events and network activity. I used the underlying logs to understand what each alert described.
 
 **Digital Forensics & Incident Response Intern · THE ARZENS (Private) Limited**  
 July – August 2026
@@ -72,18 +64,23 @@ I completed six weeks of practical training in the Advanced Digital Forensics & 
 
 | Area | Tools and methods |
 | :--- | :--- |
-| **Security operations** | Wazuh, Snort, custom detection rules, alert triage, false-positive analysis and threat hunting |
-| **Incident investigation** | Linux authentication logs, event timelines, incident response, phishing analysis and OSINT |
-| **Cloud security** | Microsoft Sentinel, Defender XDR, KQL and Azure security monitoring |
-| **Networks and testing** | Wireshark, Nmap, Burp Suite, Metasploit and Kali Linux |
-| **Digital forensics** | Autopsy, FTK Imager, Windows event logs and malware analysis fundamentals |
-| **AI security** | Prompt injection defenses, RAG and MCP security, tool authorization and data loss prevention |
-| **Development** | Python, Django, JavaScript, PostgreSQL, SQLite and Docker Compose |
-| **Foundations** | MITRE ATT&CK, Cyber Kill Chain, cryptography and risk management |
+| Security operations | Wazuh, Snort, alert triage, custom rules, threat hunting and false-positive analysis |
+| Digital forensics and incident response | Autopsy, FTK Imager, Windows event logs, Linux authentication logs and event timelines |
+| AI security | Retrieval-augmented generation (RAG), MCP security, tool authorization, prompt injection defenses and data loss prevention |
+| Investigation | Phishing analysis, OSINT, malware analysis fundamentals, MITRE ATT&CK and the Cyber Kill Chain |
+| Cloud monitoring | Microsoft Sentinel, Defender XDR, KQL and Azure |
+| Networks and testing | Wireshark, Nmap, Burp Suite, Metasploit and Kali Linux |
+| Development | Python, Django, FastAPI, JavaScript, PostgreSQL, SQLite and Docker Compose |
 
-## Community and training
+## CTFs and community
 
-I serve as **General Secretary of the Cyber Hacktivators Club** at COMSATS Islamabad. I took on the role in September 2026 and have helped organize and run a capture the flag competition for students.
+| Competition or platform | Result |
+| :--- | :--- |
+| Capital Youth Expo CTF 2026 | **1st place** · 17 of 20 challenges solved · 5,650 points |
+| CYBER FEST FAST CTF 2025 | **2nd runner-up** |
+| [TryHackMe · SherlockOps](https://tryhackme.com/p/SherlockOps) | **Top 1% globally** · 51-day best streak |
+
+As **General Secretary of the Cyber Hacktivators Club** at COMSATS Islamabad since September 2026, I've helped organize and run a capture the flag competition for students.
 
 <details>
 <summary><strong>Courses and training</strong></summary>
@@ -95,4 +92,4 @@ I serve as **General Secretary of the Cyber Hacktivators Club** at COMSATS Islam
 
 </details>
 
-If you're working on threat detection, digital forensics or AI agent security, [let's connect on LinkedIn](https://www.linkedin.com/in/muhammad-soban-sandhu/).
+If you work on threat detection, digital forensics or AI agent security, [let's connect on LinkedIn](https://www.linkedin.com/in/muhammad-soban-sandhu/).
