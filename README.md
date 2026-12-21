@@ -1,6 +1,6 @@
 ![Muhammad Soban | Security Operations, DFIR and AI Security](./banner.png)
 
-I study Cyber Security at **COMSATS University Islamabad** and expect to graduate in 2027. My interests span threat detection, cloud security and digital forensics. In my latest project, **AgentGuard**, I’m exploring how to make an AI agent’s decisions easier to review.
+I study Cyber Security at **COMSATS University Islamabad** and expect to graduate in 2027. My interests span threat detection, cloud security and digital forensics. In **AgentGuard**, I’m exploring how to make an AI agent’s decisions easier to review.
 
 [LinkedIn](https://www.linkedin.com/in/muhammad-soban-sandhu/) &nbsp; · &nbsp; [TryHackMe](https://tryhackme.com/p/SherlockOps) &nbsp; · &nbsp; [Projects](#selected-projects) &nbsp; · &nbsp; [Experience](#experience) &nbsp; · &nbsp; [Skills](#technical-skills)
 
@@ -24,9 +24,9 @@ Should a support agent be able to look up an order, redirect a payment or issue 
 
 For document Q&A, I use BM25 to rank passages the user can access. AgentGuard checks those passages for risk before sending up to three to a local Qwen model. Reviewers can compare the answer with the text the model received.
 
-### EncryptoLab 1.0 · Cryptography
+### EncryptoLab 2.0 · Applied cryptography
 
-I built a toolkit for exploring classical and modern encryption, including AES-based file and image encryption.
+I built an offline workspace for encrypting files, images and messages with AES-256-GCM. It also signs documents with ECDSA P-256 and verifies signatures against a public key. I tested file compatibility between the browser and a Python command-line tool.
 
 ### Cyber Incident Management Database
 
