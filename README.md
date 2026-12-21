@@ -2,17 +2,7 @@
 
 I study Cyber Security at **COMSATS University Islamabad** and expect to graduate in 2027. I build labs to investigate security alerts and test how AI agents handle sensitive actions.
 
-[LinkedIn](https://www.linkedin.com/in/muhammad-soban-sandhu/) &nbsp; · &nbsp; [TryHackMe](https://tryhackme.com/p/SherlockOps) &nbsp; · &nbsp; [Wazuh SOC Lab](#wazuh-soc-lab) &nbsp; · &nbsp; [Projects](#selected-projects) &nbsp; · &nbsp; [Experience](#experience) &nbsp; · &nbsp; [Skills](#technical-skills)
-
-## Wazuh SOC Lab
-
-I built a three-VM lab to investigate network and Linux host activity. I configured a Wazuh agent to collect Snort alerts, verified an ICMP signature against the sensor output and wrote three custom Wazuh rules for SSH, sudo and account activity.
-
-![Lab architecture. Kali Linux generates test traffic, an Ubuntu sensor runs Snort and a Wazuh agent, and Wazuh indexes alerts for review.](./wazuh-lab.png)
-
-**Did someone create a new account?** A level 12 alert said yes. When I checked the Linux authentication log, I found a session opening for an existing user. I documented the false positive and proposed a test to distinguish a routine sign-in from account creation.
-
-The private lab walkthrough covers **six cases** with **16 annotated screenshot excerpts**.
+[LinkedIn](https://www.linkedin.com/in/muhammad-soban-sandhu/) &nbsp; · &nbsp; [TryHackMe](https://tryhackme.com/p/SherlockOps) &nbsp; · &nbsp; [Projects](#selected-projects) &nbsp; · &nbsp; [Experience](#experience) &nbsp; · &nbsp; [Skills](#technical-skills)
 
 ## Highlights
 
@@ -33,6 +23,16 @@ Should a support agent be able to look up an order, redirect a payment or issue 
 | Allowed | Blocked | Requires human approval |
 
 For document Q&A, I use BM25 to rank passages the user can access. AgentGuard checks those passages for risk before sending up to three to a local Qwen model. Reviewers can compare the answer with the text the model received.
+
+### Wazuh SOC Lab
+
+I built a three-VM lab to investigate network and Linux host activity. I configured a Wazuh agent to collect Snort alerts, verified an ICMP signature against the sensor output and wrote three custom Wazuh rules for SSH, sudo and account activity.
+
+![Lab architecture. Kali Linux generates test traffic, an Ubuntu sensor runs Snort and a Wazuh agent, and Wazuh indexes alerts for review.](./wazuh-lab.png)
+
+**Did someone create a new account?** A level 12 alert said yes. When I checked the Linux authentication log, I found a session opening for an existing user. I documented the false positive and proposed a test to distinguish a routine sign-in from account creation.
+
+The private lab walkthrough covers **six cases** with **16 annotated screenshot excerpts**.
 
 ### EncryptoLab 2.0 · Applied cryptography
 
